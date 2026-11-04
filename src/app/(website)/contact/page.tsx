@@ -4,7 +4,7 @@ import type { PageHeroContent } from "@/components/sections/PageHero";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/lib/seo/json-ld";
-import { Mail, Phone, MapPin, Globe, Clock, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Globe, Clock, MessageCircle, Briefcase } from "lucide-react";
 
 export const metadata = buildMetadata({
   title: "Contact",
@@ -123,6 +123,25 @@ export default async function ContactPage(props: {
                       <p className="font-semibold text-navy">Office hours</p>
                       <p className="text-sm text-body/80">
                         Monday – Friday, 8:00 – 17:00 (EAT)
+                      </p>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-4">
+                    <Briefcase className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                    <div>
+                      <p className="font-semibold text-navy">Careers</p>
+                      <p className="text-sm text-body/80">
+                        Official{" "}
+                        <a
+                          href="https://www.cvchapchap.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-urban-blue"
+                        >
+                          vacancies
+                        </a>{" "}
+                        at TPi Tanzania are announced only through this website and our official channels.
                       </p>
                     </div>
                   </li>
