@@ -18,6 +18,12 @@ interface ThematicAreaPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Render each detail page on its first visit, then serve it from cache
+// (refreshed every 5 minutes via the (website) layout's revalidate).
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: ThematicAreaPageProps) {
   const { slug } = await params;
   const area = await getThematicAreaBySlug(slug);

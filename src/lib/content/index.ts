@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { blockDefaults } from "./schema";
 
 export * from "./schema";
@@ -25,7 +25,9 @@ type ContentRow = {
 const loadContent = cache(async (): Promise<Map<string, Record<string, unknown>>> => {
   const map = new Map<string, Record<string, unknown>>();
   try {
-    const supabase = await createClient();
+    // Cookieless: site_content is publicly readable, and avoiding cookies()
+    // keeps every public page static instead of rendering per request.
+    const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("site_content")
       .select("page_key, block_key, content");

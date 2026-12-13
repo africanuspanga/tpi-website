@@ -20,6 +20,12 @@ const typeLabels: Record<string, string> = {
   announcement: "Announcement",
 };
 
+// Render each detail page on its first visit, then serve it from cache
+// (refreshed every 5 minutes via the (website) layout's revalidate).
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: PostPageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);

@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type {
   ThematicArea,
   ThematicFocusItem,
@@ -27,11 +27,11 @@ import type {
 
 async function safeList<T>(
   build: (
-    supabase: Awaited<ReturnType<typeof createClient>>
+    supabase: ReturnType<typeof createPublicClient>
   ) => PromiseLike<{ data: unknown; error: unknown }>
 ): Promise<T[]> {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await build(supabase);
     if (error) return [];
     return (data as T[]) ?? [];
@@ -42,11 +42,11 @@ async function safeList<T>(
 
 async function safeOne<T>(
   build: (
-    supabase: Awaited<ReturnType<typeof createClient>>
+    supabase: ReturnType<typeof createPublicClient>
   ) => PromiseLike<{ data: unknown; error: unknown }>
 ): Promise<T | null> {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await build(supabase);
     if (error) return null;
     return (data as T) ?? null;

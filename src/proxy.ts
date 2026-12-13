@@ -2,7 +2,7 @@ import { type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
 // Renamed from `middleware` to `proxy` per Next.js 16 convention.
-// Keeps the Supabase auth session cookie fresh on every request.
+// Keeps the Supabase auth session cookie fresh on admin requests.
 // Admin authorization itself is enforced server-side in the (admin) layout
 // and re-checked inside every server action — never trusted here.
 export async function proxy(request: NextRequest) {
@@ -10,7 +10,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|mp4|webm|ico|css|js|json|html|txt|xml|pdf|woff|woff2)).*)",
-  ],
+  // Only the admin area uses a Supabase session. Running this on public pages
+  // cost a Supabase auth round-trip on every page view and made nothing faster.
+  matcher: ["/admin/:path*"],
 };
